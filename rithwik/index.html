@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empower World – Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* --- General Styles --- */
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  background: #0a1f44;
+  color: #e0e7ff;
+}
+body::before {
+  content: '';
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(58,107,255,0.15), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(10,50,100,0.12), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(0,80,180,0.1), transparent 70%);
+  z-index: -1;
+}
+nav {
+  position: sticky;
+  top: 0;
+  background: #1a3a80;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 12px 0;
+  z-index: 1000;
+}
+nav a {
+  color: #e0e7ff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+nav a:hover {
+  background: #3a6bff;
+  transform: scale(1.05);
+}
+header {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg,#1a3a80,#3a6bff);
+}
+header h1 {
+  font-size: 2.8em;
+  margin-bottom: 10px;
+}
+header p {
+  font-size: 1.2em;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+.nav-btns a {
+  display: inline-block;
+  margin: 10px 8px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #e0e7ff;
+  background: linear-gradient(135deg,#3a6bff,#1a3a80);
+  transition: 0.3s;
+}
+.nav-btns a:hover {
+  background: linear-gradient(135deg,#1a3a80,#3a6bff);
+  transform: scale(1.05);
+  color: white;
+}
+footer {
+  text-align: center;
+  margin: 40px 0;
+  color: #a0b8ff;
+}
+
+/* --- AI Assistant Styles --- */
+#assistantBar {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 250px;
+  background: #3a6bff;
+  color: white;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  font-weight: 600;
+  transition: 0.3s;
+  z-index: 1001;
+}
+#assistantBar:hover {
+  background: #1a3a80;
+}
+#assistantBar img {
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: white;
+  padding: 2px;
+}
+
+#chatbox {
+  position: fixed;
+  bottom: 70px;
+  right: 20px;
+  width: 300px;
+  max-height: 400px;
+  background: #1a3a80;
+  border-radius: 16px;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+  overflow: hidden;
+  z-index: 1002;
+}
+#chatHeader {
+  background: #3a6bff;
+  padding: 12px;
+  text-align: center;
+  font-weight: 600;
+}
+#chatMessages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 0.95em;
+}
+.message {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  max-width: 80%;
+  clear: both;
+}
+.userMsg {
+  background: #80b3ff;
+  color: #0a1f44;
+  align-self: flex-end;
+}
+.botMsg {
+  background: #142b66;
+  color: #e0e7ff;
+  align-self: flex-start;
+}
+#chatInput {
+  display: flex;
+  border-top: 1px solid #3a6bff;
+}
+#chatInput input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
+  border-radius: 0;
+  font-size: 0.95em;
+  background: #0a1f44;
+  color: #e0e7ff;
+}
+#chatInput button {
+  background: #3a6bff;
+  border: none;
+  padding: 10px 16px;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+  transition: 0.3s;
+}
+#chatInput button:hover {
+  background: #1a3a80;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="features.html">Features</a>
+  <a href="map.html">ROI Map</a>
+  <a href="survey.html">Survey</a>
+  <a href="about.html">About</a>
+</nav>
+
+<header>
+  <h1>Empower World</h1>
+  <p>Empowering the middle class with smart property investments</p>
+  <div class="nav-btns">
+    <a href="map.html">ROI Map</a>
+    <a href="features.html">Features</a>
+    <a href="survey.html">Investment Survey</a>
+  </div>
+</header>
+
+<footer>© 2026 Empower World</footer>
+
+<!-- AI Assistant Tiny Bar -->
+<div id="assistantBar">
+  <img src="https://img.icons8.com/ios-filled/50/ffffff/chat--v1.png" alt="AI">
+  Chat with Assistant
+</div>
+
+<!-- AI Chatbox -->
+<div id="chatbox">
+  <div id="chatHeader">Your AI Assistant</div>
+  <div id="chatMessages"></div>
+  <div id="chatInput">
+    <input type="text" id="userInput" placeholder="Ask me anything...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+// AI Q&A database
+const responses = {
+  "hello":"Hello! 👋 How can I assist you today?",
+  "hi":"Hi! I'm your Empower World assistant. Ask me anything about investments or ROI.",
+  "what is fractional ownership":"Fractional ownership allows multiple families to invest small amounts in a property, safer and more profitable than banks.",
+  "why invest in property":"Investing in property provides tangible assets, potential ROI, and inflation protection.",
+  "how to start":"Start by exploring our ROI map, features, or completing the survey to understand your preferences.",
+  "default":"I'm here to help! Try asking about ROI, property types, fractional ownership, or the survey."
+};
+
+// Toggle chatbox visibility
+document.getElementById('assistantBar').addEventListener('click',()=>{
+  const chatbox = document.getElementById('chatbox');
+  chatbox.style.display = chatbox.style.display==='flex' ? 'none':'flex';
+});
+
+// Send message
+function sendMessage(){
+  const input = document.getElementById('userInput');
+  let msg = input.value.trim();
+  if(msg==='') return;
+  
+  addMessage(msg,'userMsg');
+  
+  let key = msg.toLowerCase();
+  let reply = responses[key] || responses["default"];
+  
+  setTimeout(()=>addMessage(reply,'botMsg'),300);
+  input.value='';
+}
+
+// Add message to chat
+function addMessage(text,className){
+  const div = document.createElement('div');
+  div.className = 'message '+className;
+  div.innerText = text;
+  document.getElementById('chatMessages').appendChild(div);
+  document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+}
+
+// Enter key to send
+document.getElementById('userInput').addEventListener('keypress',function(e){
+  if(e.key==='Enter'){ sendMessage(); }
+});
+</script>
+
+</body>
+</html>

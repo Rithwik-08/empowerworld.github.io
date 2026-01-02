@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empower World – Features</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{
+  font-family:'Inter',sans-serif;
+  margin:0;
+  background:#0a1f44;
+  color:#e0e7ff;
+}
+body::before{
+  content:'';
+  position:fixed; top:0; left:0; right:0; bottom:0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(58, 107, 255, 0.15), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(10, 50, 100, 0.12), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(0, 80, 180, 0.1), transparent 70%);
+  z-index:-1;
+}
+nav{
+  position:sticky;
+  top:0;
+  background:#1a3a80;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:12px 0;
+  z-index:1000;
+}
+nav a{
+  color:#e0e7ff;
+  text-decoration:none;
+  font-weight:600;
+  padding:8px 16px;
+  border-radius:8px;
+  transition:0.3s;
+}
+nav a:hover{
+  background:#3a6bff;
+  transform:scale(1.05);
+}
+
+section{
+  max-width:1000px;
+  margin:80px auto;
+  padding:0 20px;
+}
+
+h2{text-align:center;color:#80b3ff;margin-bottom:40px}
+
+.features{
+  display:grid; 
+  gap:28px; 
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+
+.card{
+  background:linear-gradient(145deg,#1a3a80,#3a6bff); 
+  padding:26px; 
+  border-radius:20px; 
+  box-shadow:0 10px 26px rgba(0,0,0,.4); 
+  transition:0.3s; 
+  color:#e0e7ff;
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 14px 32px rgba(0,0,0,.6);
+}
+.card h3{margin-bottom:10px;}
+.card p{opacity:.85;line-height:1.5;}
+
+.back{text-align:center;margin:40px 0;}
+.back a{
+  display:inline-block;
+  padding:14px 32px;
+  border-radius:50px;
+  font-weight:600;
+  text-decoration:none;
+  background:linear-gradient(135deg,#3a6bff,#1a3a80);
+  color:#e0e7ff;
+  transition:.3s;
+}
+.back a:hover{
+  background:linear-gradient(135deg,#1a3a80,#3a6bff);
+  transform:scale(1.05);
+}
+footer{text-align:center;margin:40px 0;color:#a0b8ff;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="features.html">Features</a>
+  <a href="map.html">ROI Map</a>
+  <a href="survey.html">Survey</a>
+  <a href="about.html">About</a>
+</nav>
+
+<section>
+  <h2>Platform Features & Impact</h2>
+  <div class="features">
+    <div class="card">
+      <h3>Predictive Growth Modeling</h3>
+      <p>AI identifies high-appreciation zones using infrastructure, migration, and policy data, helping families invest in areas that drive both personal wealth and local development.</p>
+    </div>
+    <div class="card">
+      <h3>Collective Ownership</h3>
+      <p>Structured group investments allow families to own premium land together. This fractional ownership increases access and encourages community growth.</p>
+    </div>
+    <div class="card">
+      <h3>Risk-Adjusted ROI</h3>
+      <p>Every opportunity is scored for volatility, liquidity, and time-horizon, giving middle-class investors safer options than unpredictable market or bank returns.</p>
+    </div>
+    <div class="card">
+      <h3>Boosts Local Economy</h3>
+      <p>Investing in physical properties supports construction, real estate, and infrastructure, generating jobs and promoting regional economic development.</p>
+    </div>
+    <div class="card">
+      <h3>Fractional Ownership vs Bank Savings</h3>
+      <p>Unlike bank deposits with low returns, fragmented shares in real estate appreciate over time, provide tangible assets, and hedge against inflation, giving families real long-term value.</p>
+    </div>
+    <div class="card">
+      <h3>Promotes Financial Literacy</h3>
+      <p>Users learn how property investments work, budgeting, and risk management, creating a more financially educated population capable of wealth-building.</p>
+    </div>
+    <div class="card">
+      <h3>Reduces Wealth Inequality</h3>
+      <p>By making property investment accessible to the middle class, Empower World bridges the gap between wealthy investors and everyday families, promoting inclusive growth.</p>
+    </div>
+    <div class="card">
+      <h3>Environmental & Smart Planning</h3>
+      <p>Investments prioritize sustainable locations with infrastructure planning, ensuring responsible growth and minimizing urban sprawl, benefiting both families and the country.</p>
+    </div>
+  </div>
+</section>
+
+<div class="back"><a href="index.html">← Back to Home</a></div>
+<footer>© 2026 Empower World</footer>
+
+</body>
+</html>

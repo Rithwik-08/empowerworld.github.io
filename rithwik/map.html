@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empower World – ROI Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Inter',sans-serif;margin:0;background:#0a1f44;color:#e0e7ff;}
+body::before{
+  content:'';
+  position:fixed; top:0; left:0; right:0; bottom:0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(58, 107, 255, 0.15), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(10, 50, 100, 0.12), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(0, 80, 180, 0.1), transparent 70%);
+  z-index:-1;
+}
+nav{
+  position:sticky; top:0; background:#1a3a80; display:flex; justify-content:center; gap:20px; padding:12px 0; z-index:1000;
+}
+nav a{color:#e0e7ff; text-decoration:none; font-weight:600; padding:8px 16px; border-radius:8px; transition:0.3s;}
+nav a:hover{background:#3a6bff; transform:scale(1.05);}
+
+header{text-align:center;padding:60px 20px;background:linear-gradient(135deg,#1a3a80,#3a6bff); color:white;}
+header h1{font-size:2.5em;margin-bottom:10px;}
+header p{font-size:1.1em;}
+
+#map{height:600px;max-width:1100px;margin:40px auto;border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,0.6);}
+.info-box{max-width:1000px;margin:30px auto;padding:22px;background:#1a3a80;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.5);}
+.info-box h3{margin-bottom:12px;color:#80b3ff;}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:14px;}
+.metric{background:#0d1b36;padding:14px;border-radius:12px;font-weight:600;transition:0.2s;}
+.metric:hover{background:#3a6bff;color:white;transform:scale(1.03);}
+.back-btn{text-align:center;margin:30px 0;}
+.back-btn a{display:inline-block;background:linear-gradient(135deg,#3a6bff,#1a3a80);color:#e0e7ff;padding:14px 32px;border-radius:50px;font-weight:600;text-decoration:none;transition:.3s;}
+.back-btn a:hover{background:linear-gradient(135deg,#1a3a80,#3a6bff);transform:scale(1.05);}
+footer{text-align:center;color:#a0b8ff;margin:50px 0;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="features.html">Features</a>
+  <a href="map.html">ROI Map</a>
+  <a href="survey.html">Survey</a>
+  <a href="about.html">About</a>
+</nav>
+
+<header>
+<h1>ROI Map</h1>
+<p>Explore homes, apartments, and commercial spaces with ROI and rental insights</p>
+</header>
+
+<div id="map"></div>
+
+<div class="info-box" id="district-info">
+  <h3>Select a property zone</h3>
+  <p>Click on a marker to see details of apartments, homes, and commercial spaces.</p>
+</div>
+
+<div class="back-btn">
+  <a href="index.html">← Back to Home</a>
+</div>
+
+<footer>© 2026 Empower World</footer>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+const map = L.map('map').setView([17.4,78.6],7);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18}).addTo(map);
+
+// Sample property locations
+const locations = [];
+const types = ["Home","Apartment","Commercial"];
+for(let i=1;i<=50;i++){
+  const lat = 17.2 + Math.random()*2.5;
+  const lon = 78 + Math.random()*2.5;
+  const type = types[Math.floor(Math.random()*types.length)];
+  const price = `${(2 + Math.random()*8).toFixed(1)}k–${(4 + Math.random()*8).toFixed(1)}k ₹/sq.ft`;
+  const roiMin = (3 + Math.random()*12).toFixed(0);
+  const roiMax = (roiMin*1 + Math.random()*4).toFixed(0);
+  const roi = `${roiMin}–${roiMax}%`;
+  const rental = `₹${(4 + Math.random()*36).toFixed(0)}k`;
+  
+  locations.push({
+    name:`${type} ${i}`,
+    coords:[lat,lon],
+    type:type,
+    price:price,
+    roi:roi,
+    rental:rental
+  });
+}
+
+locations.forEach(loc => {
+  const marker = L.marker(loc.coords).addTo(map);
+  marker.bindPopup(`<b>${loc.name}</b><br>${loc.type}<br>Price: ${loc.price}<br>ROI: ${loc.roi} p.a.<br>Rental: ${loc.rental}`);
+  marker.on('click', () => {
+    let roiRange = loc.roi.split('%')[0].split('–').map(Number);
+    let roiPerMonthMin = (roiRange[0]/12).toFixed(1);
+    let roiPerMonthMax = (roiRange[1]/12).toFixed(1);
+    document.getElementById('district-info').innerHTML = `
+      <h3>${loc.name}</h3>
+      <div class="info-grid">
+        <div class="metric">Type: ${loc.type}</div>
+        <div class="metric">Price: ${loc.price}</div>
+        <div class="metric">ROI: ${loc.roi} p.a.</div>
+        <div class="metric">ROI: ${roiPerMonthMin}–${roiPerMonthMax}% p.m.</div>
+        <div class="metric">Rental: ${loc.rental}/month</div>
+      </div>
+    `;
+    window.location.hash = "district-info";
+  });
+});
+</script>
+
+</body>
+</html>

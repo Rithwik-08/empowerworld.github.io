@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empower World – Investment Survey</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{
+  font-family:'Inter',sans-serif;
+  margin:0;
+  background:#0a1f44;
+  color:#e0e7ff;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+body::before{
+  content:'';
+  position:fixed; top:0; left:0; right:0; bottom:0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(58, 107, 255, 0.15), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(10, 50, 100, 0.12), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(0, 80, 180, 0.1), transparent 70%);
+  z-index:-1;
+}
+nav{
+  position:sticky;
+  top:0;
+  background:#1a3a80;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:12px 0;
+  z-index:1000;
+}
+nav a{
+  color:#e0e7ff;
+  text-decoration:none;
+  font-weight:600;
+  padding:8px 16px;
+  border-radius:8px;
+  transition:0.3s;
+}
+nav a:hover{
+  background:#3a6bff;
+  transform:scale(1.05);
+}
+header{
+  text-align:center;
+  padding:60px 20px;
+  background:linear-gradient(135deg,#1a3a80,#3a6bff);
+  color:white;
+}
+header h1{
+  font-size:2.5em;
+  margin-bottom:10px;
+}
+header p{
+  font-size:1.2em;
+  margin-bottom:20px;
+  opacity:0.9;
+}
+form{
+  max-width:650px;
+  margin:50px auto 80px auto;
+  background:linear-gradient(145deg,#1a3a80,#3a6bff);
+  padding:40px 30px;
+  border-radius:20px;
+  box-shadow:0 10px 28px rgba(0,0,0,0.4);
+}
+form h3{
+  text-align:center;
+  margin-bottom:25px;
+  color:#80b3ff;
+}
+form label{
+  display:block;
+  margin-top:15px;
+  font-weight:600;
+}
+form input, form select, form textarea{
+  width:100%;
+  padding:14px;
+  margin-top:6px;
+  border-radius:12px;
+  border:1px solid #3a6bff;
+  font-size:1em;
+  outline:none;
+  transition:0.2s;
+}
+form input:focus, form select:focus, form textarea:focus{
+  border-color:#3a6bff;
+  box-shadow:0 0 10px rgba(58,107,255,0.3);
+}
+.radio-group, .checkbox-group{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:6px;
+}
+.radio-group label, .checkbox-group label{
+  font-weight:400;
+  background:#142b66;
+  padding:8px 12px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.2s;
+}
+.radio-group input[type="radio"],
+.checkbox-group input[type="checkbox"]{
+  display:none;
+}
+.radio-group input[type="radio"]:checked + label,
+.checkbox-group input[type="checkbox"]:checked + label{
+  background:#3a6bff;
+  color:white;
+}
+button{
+  width:100%;
+  padding:16px;
+  margin-top:20px;
+  border:none;
+  border-radius:50px;
+  font-weight:600;
+  background:linear-gradient(135deg,#3a6bff,#1a3a80);
+  color:#e0e7ff;
+  font-size:1.1em;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{
+  background:linear-gradient(135deg,#1a3a80,#3a6bff);
+  transform:scale(1.03);
+  color:white;
+}
+.back{
+  text-align:center;
+  margin-bottom:50px;
+}
+.back a{
+  display:inline-block;
+  padding:14px 32px;
+  border-radius:50px;
+  font-weight:600;
+  text-decoration:none;
+  background:linear-gradient(135deg,#3a6bff,#1a3a80);
+  color:#e0e7ff;
+  transition:0.3s;
+}
+.back a:hover{
+  background:linear-gradient(135deg,#1a3a80,#3a6bff);
+  color:white;
+  transform:scale(1.05);
+}
+footer{text-align:center;margin:40px 0;color:#a0b8ff;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="features.html">Features</a>
+  <a href="map.html">ROI Map</a>
+  <a href="survey.html">Survey</a>
+  <a href="about.html">About</a>
+</nav>
+
+<header>
+  <h1>Empower World – Investment Survey</h1>
+  <p>Help us understand your investment preferences and goals</p>
+</header>
+
+<form onsubmit="submitSurvey(event)">
+  <h3>Survey Form</h3>
+
+  <label for="name">Full Name</label>
+  <input type="text" id="name" required>
+
+  <label for="email">Email Address</label>
+  <input type="email" id="email" required>
+
+  <label for="investmentType">Preferred Investment Type</label>
+  <select id="investmentType" required>
+    <option value="">Select Property Type</option>
+    <option value="Home">Home</option>
+    <option value="Apartment">Apartment</option>
+    <option value="Commercial">Commercial</option>
+  </select>
+
+  <label>Investment Budget (₹)</label>
+  <div class="radio-group">
+    <input type="radio" id="range1" name="investmentRange" value="0-5L">
+    <label for="range1">0–5 Lakh</label>
+    <input type="radio" id="range2" name="investmentRange" value="5-10L">
+    <label for="range2">5–10 Lakh</label>
+    <input type="radio" id="range3" name="investmentRange" value="10-25L">
+    <label for="range3">10–25 Lakh</label>
+    <input type="radio" id="range4" name="investmentRange" value="25L+">
+    <label for="range4">25 Lakh+</label>
+  </div>
+
+  <label>Investment Goals</label>
+  <div class="checkbox-group">
+    <input type="checkbox" id="goal1" value="High ROI">
+    <label for="goal1">High ROI</label>
+    <input type="checkbox" id="goal2" value="Low Risk">
+    <label for="goal2">Low Risk</label>
+    <input type="checkbox" id="goal3" value="Quick Returns">
+    <label for="goal3">Quick Returns</label>
+    <input type="checkbox" id="goal4" value="Long Term Growth">
+    <label for="goal4">Long Term Growth</label>
+  </div>
+
+  <label for="feedback">Additional Feedback</label>
+  <textarea id="feedback" rows="4" placeholder="Your thoughts or suggestions..."></textarea>
+
+  <button type="submit">Submit Survey</button>
+</form>
+
+<div class="back">
+  <a href="index.html">← Back to Home</a>
+</div>
+
+<footer>© 2026 Empower World</footer>
+
+<script>
+function submitSurvey(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const type = document.getElementById('investmentType').value;
+  const range = document.querySelector('input[name="investmentRange"]:checked')?.value || 'Not selected';
+  const goals = Array.from(document.querySelectorAll('.checkbox-group input:checked')).map(i=>i.value).join(', ') || 'None';
+  const feedback = document.getElementById('feedback').value;
+
+  alert(`Thank you, ${name}! Your survey has been recorded.\n
+Email: ${email}
+Preferred Type: ${type}
+Budget: ${range}
+Goals: ${goals}
+Feedback: ${feedback}`);
+
+  e.target.reset();
+}
+</script>
+
+</body>
+</html>
